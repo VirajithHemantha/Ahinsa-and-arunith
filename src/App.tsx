@@ -18,9 +18,11 @@ const SCHEDULE: { time: string; title: string; note: string; icon: TimelineIconN
 ];
 
 const backgroundMusic = "/Nim Him Sewwa  Romantic Live Violin & Piano Cover  Shahen Thilakaratne.mp3";
-// Google Apps Script Web App URL (set VITE_GOOGLE_SCRIPT_URL in .env / Vercel env vars).
-// When empty, submissions are simulated so the page still works locally.
-const googleScriptUrl = (import.meta.env.VITE_GOOGLE_SCRIPT_URL ?? "").trim();
+// Google Apps Script Web App URL (RSVP + wishes → Google Sheets).
+// VITE_GOOGLE_SCRIPT_URL in .env / Vercel overrides it if set.
+const GOOGLE_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbwwmDG3S1k1z7LsFrw5CN9QCQ66ptgvVWH3HSJpbP4oYgrrhw1qWBqhF4wBtA0aLavN/exec";
+const googleScriptUrl = (import.meta.env.VITE_GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL).trim();
 
 const publicImagePath = (fileName: string) => `/images/${fileName.replaceAll(" ", "%20")}`;
 
