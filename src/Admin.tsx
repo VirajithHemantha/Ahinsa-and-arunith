@@ -53,7 +53,30 @@ export default function Admin() {
 
   useEffect(() => {
     document.title = `Invitation Link Generator · ${INVITATION.couple.bride} & ${INVITATION.couple.groom}`;
-    return () => window.clearTimeout(toastTimer.current);
+
+    // The invitation page (or global CSS) may lock page scrolling with
+    // overflow: hidden. Unlock it while the admin page is open, and put
+    // the previous values back when leaving.
+    const html = document.documentElement;
+    const body = document.body;
+    const prev = {
+      htmlOverflow: html.style.overflow,
+      bodyOverflow: body.style.overflow,
+      bodyHeight: body.style.height,
+      bodyPosition: body.style.position,
+    };
+    html.style.overflow = "auto";
+    body.style.overflow = "auto";
+    body.style.height = "auto";
+    body.style.position = "static";
+
+    return () => {
+      window.clearTimeout(toastTimer.current);
+      html.style.overflow = prev.htmlOverflow;
+      body.style.overflow = prev.bodyOverflow;
+      body.style.height = prev.bodyHeight;
+      body.style.position = prev.bodyPosition;
+    };
   }, []);
 
   const liveDisplayName = buildDisplayName(prefix, guestName);
@@ -105,7 +128,7 @@ export default function Admin() {
     "w-full p-4 rounded-xl border bg-[#FDF8F5] text-[#333333] font-medium transition-colors focus:outline-none focus:border-[#996515]";
 
   return (
-    <div className="min-h-screen bg-[#FDF8F5] p-4 md:p-12 font-montserrat text-[#3E2723]">
+    <div className="fixed inset-0 overflow-y-auto overscroll-contain bg-[#FDF8F5] p-4 md:p-12 font-montserrat text-[#3E2723]" style={{ WebkitOverflowScrolling: "touch" }}>
       <div className="max-w-3xl mx-auto bg-white p-6 md:p-12 rounded-3xl shadow-xl border border-[#996515]/20">
         <h1 className="text-4xl md:text-5xl text-center font-playball text-[#996515] mb-1">
           {INVITATION.couple.bride} & {INVITATION.couple.groom}
